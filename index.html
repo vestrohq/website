@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vestro — B2B receivables recovery</title>
+<meta name="description" content="Vestro recovers aged B2B invoices for finance teams across the UK and Europe, without taking away control, visibility or economics. Brussels. Opening January 2027.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2314201C'/%3E%3Cpath d='M18 26h20l22 46c1.6 3.4-.9 7-4.6 7h-3.2c-2 0-3.8-1.2-4.6-3z' fill='%23F6F4EF'/%3E%3Cpath d='M64 26h20L62 56l-9-14z' fill='%237FC3AA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --ink: #14201C;
+    --muted: #5B6661;
+    --line: #D9D4C8;
+    --accent: #1F5C4A;
+    --accent-soft: #7FC3AA;
+    --card: #FFFFFF;
+    --panel: #1F5C4A;
+    --on-panel: #F6F4EF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101614;
+      --ink: #ECEBE6;
+      --muted: #9AA39F;
+      --line: #26302C;
+      --accent: #7FC3AA;
+      --accent-soft: #7FC3AA;
+      --card: #161E1B;
+      --panel: #16352C;
+      --on-panel: #ECEBE6;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: Jost, system-ui, -apple-system, sans-serif; font-size: 17px; line-height: 1.6; font-weight: 400; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand svg { width: 34px; height: auto; display: block; }
+  .brand .word { font-weight: 400; font-size: 20px; letter-spacing: 0.32em; }
+  .brand svg, .big-mark { --ma: var(--ink); --mb: var(--accent); }
+  .mark-a { fill: var(--ma); }
+  .mark-b { fill: var(--mb); }
+
+  header { padding: 24px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  nav { display: flex; align-items: center; gap: 32px; font-size: 15px; }
+  nav a.link { text-decoration: none; color: var(--muted); }
+  nav a.link:hover { color: var(--ink); }
+  .pill { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; font-size: 15px; padding: 11px 22px; border-radius: 999px; border: 1px solid var(--accent); }
+  .pill.solid { background: var(--accent); color: var(--bg); }
+  .pill.ghost { color: var(--ink); border-color: var(--line); background: transparent; }
+  .pill:hover { opacity: 0.9; }
+
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; padding: 32px 0 64px; align-items: stretch; }
+  .hero-copy { padding: 48px 0; }
+  .eyebrow { font-size: 13px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  h1 { font-weight: 300; font-size: clamp(44px, 6.4vw, 76px); line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 24px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 540px; margin-bottom: 36px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .panel { background: var(--panel); color: var(--on-panel); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; min-height: 420px; position: relative; overflow: hidden; }
+  .panel .big-mark { width: 64px; --ma: var(--on-panel); --mb: var(--accent-soft); }
+  .panel blockquote { font-weight: 300; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; }
+  .panel .rule { width: 40px; height: 1px; background: currentColor; opacity: 0.6; margin: 28px 0 20px; }
+  .panel .small { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.8; }
+  .panel .ghost-mark { position: absolute; right: -60px; bottom: -40px; width: 300px; opacity: 0.07; }
+  .panel .ghost-mark path { fill: var(--on-panel); }
+
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 40px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .value { display: flex; gap: 16px; align-items: flex-start; }
+  .icon { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent); }
+  .icon svg { width: 22px; height: 22px; }
+  .value h3 { font-weight: 500; font-size: 17px; }
+  .value p { font-size: 15px; color: var(--muted); }
+
+  section.block { padding: 72px 0; }
+  h2 { font-weight: 300; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 16px; }
+  .intro { color: var(--muted); max-width: 640px; margin-bottom: 32px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cards.four { grid-template-columns: repeat(2, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+  .card .num { font-size: 13px; letter-spacing: 0.18em; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+  .card h3 { font-weight: 500; font-size: 18px; margin-bottom: 8px; }
+  .card p { font-size: 15px; color: var(--muted); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .facts { list-style: none; border-top: 1px solid var(--line); }
+  .facts li { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .facts li span:first-child { color: var(--accent); font-weight: 500; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 2px; }
+  .facts li span:last-child { color: var(--muted); }
+  .checks { list-style: none; display: grid; gap: 14px; }
+  .checks li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-size: 15px; color: var(--muted); }
+  .checks li b { color: var(--ink); font-weight: 500; }
+  .checks svg { width: 20px; height: 20px; color: var(--accent); margin-top: 3px; }
+
+  .contact { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 48px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; }
+  .contact p { color: var(--muted); }
+  .debtor { font-size: 15px; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 16px; }
+  .debtor p + p { margin-top: 8px; }
+  .debtor a { color: var(--ink); }
+  .debtor b { color: var(--ink); font-weight: 500; }
+
+  footer { padding: 40px 0 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 24px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+  footer .brand svg { width: 22px; }
+  footer .brand .word { font-size: 14px; }
+  footer .legal { text-align: right; }
+
+  @media (max-width: 860px) {
+    nav a.link { display: none; }
+    .hero { grid-template-columns: 1fr; padding-bottom: 40px; }
+    .hero-copy { padding: 24px 0 8px; }
+    .panel { min-height: 320px; padding: 32px; }
+    .values, .cards, .cards.four, .split { grid-template-columns: 1fr; }
+    .facts li { grid-template-columns: 1fr; gap: 4px; }
+    .contact { grid-template-columns: 1fr; padding: 32px 24px; }
+    section.block { padding: 56px 0; }
+    footer .legal { text-align: left; }
+  }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="vmark" viewBox="0 0 100 76">
+        <path class="mark-a" d="M0 0h26l30 63c2 4.3-1.1 9-5.8 9h-4.4c-2.5 0-4.8-1.5-5.8-3.8z"/>
+        <path class="mark-b" d="M66 0h28L60 46 48 25z"/>
+      </symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#" aria-label="Vestro home">
+        <svg viewBox="0 0 100 76"><use href="#vmark"/></svg>
+        <span class="word">VESTRO</span>
+      </a>
+      <nav>
+        <a class="link" href="#why">Why Vestro</a>
+        <a class="link" href="#services">Solutions</a>
+        <a class="link" href="#how">How it works</a>
+        <a class="link" href="#debtors">Received a notice?</a>
+        <a class="pill solid" href="#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Opening January 2027</p>
+          <h1>Get paid.<br>Move forward.</h1>
+          <p class="lead">We recover aged B2B invoices for finance teams across the UK and Europe. You keep control of every case, see what's happening on it, and know what it costs you.</p>
+          <div class="actions">
+            <a class="pill solid" href="#contact">Talk to us
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="pill ghost" href="#how">How it works</a>
+          </div>
+        </div>
+        <div class="panel">
+          <svg class="big-mark" viewBox="0 0 100 76"><use href="#vmark"/></svg>
+          <div>
+            <blockquote>Same business momentum.<br>Less outstanding.</blockquote>
+            <div class="rule"></div>
+            <p class="small">B2B receivables recovery · Brussels</p>
+          </div>
+          <svg class="ghost-mark" viewBox="0 0 100 76" aria-hidden="true"><path d="M0 0h26l30 63c2 4.3-1.1 9-5.8 9h-4.4c-2.5 0-4.8-1.5-5.8-3.8z"/><path d="M66 0h28L60 46 48 25z"/></svg>
+        </div>
+      </div>
+
+      <div class="values">
+        <div class="value">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <div><h3>Recover what's owed</h3><p>Improve your cash flow</p></div>
+        </div>
+        <div class="value">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4" stroke-linecap="round"/></svg></div>
+          <div><h3>Protect your relationships</h3><p>Professional and respectful</p></div>
+        </div>
+        <div class="value">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4.5-3 7-8 7z"/><path d="M12 15c0-3-2.4-5.5-7-5.5 0 3.5 2.6 5.5 7 5.5z"/></svg></div>
+          <div><h3>Focus on what's next</h3><p>More time for your business</p></div>
+        </div>
+      </div>
+
+      <section class="block" id="why">
+        <h2>Outsourcing collections shouldn't mean losing sight of them</h2>
+        <p class="intro">Once an invoice is aged, disputed or sensitive, most finance teams face a poor choice: keep chasing it internally with falling returns, or hand it to an agency and stop seeing what happens. We built Vestro to remove that choice.</p>
+        <div class="cards four">
+          <div class="card"><p class="num">01</p><h3>Control without the workload</h3><p>You set the tone, the limits and the escalation rules. We do the chasing.</p></div>
+          <div class="card"><p class="num">02</p><h3>Effort where it pays</h3><p>Each case is treated on its commercial context, not just its age or balance, so the work goes where recovery is most likely.</p></div>
+          <div class="card"><p class="num">03</p><h3>Performance you can read</h3><p>What was done on each case, what it recovered and what it cost. No black box.</p></div>
+          <div class="card"><p class="num">04</p><h3>Fits your finance stack</h3><p>Recovery runs alongside your existing workflow, with fewer handoffs and faster escalation.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="services" style="padding-top:0">
+        <h2>What we do</h2>
+        <p class="intro">Three services, one aim: getting your invoices paid.</p>
+        <div class="cards">
+          <div class="card"><h3>B2B debt recovery</h3><p>Business debt is all we do. Disputed invoices, credit notes, part-payments and slow payers who still matter to you are our daily work. Lawyers and bailiffs only when needed, and only with your agreement.</p></div>
+          <div class="card"><h3>Receivables management</h3><p>A review of your aged ledger, your reminder process and your order-to-cash flow, so less ends up overdue.</p></div>
+          <div class="card"><h3>Clear reporting</h3><p>Every case tracked end to end. Payments go directly to you, never through us.</p></div>
+        </div>
+      </section>
+
+      <section class="block" style="padding-top:0">
+        <div class="split">
+          <div>
+            <h2>Who we work with</h2>
+            <p class="intro">Mid-sized and larger companies that sell on credit to other businesses.</p>
+            <ul class="facts">
+              <li><span>Invoices</span><span>From 60 days past due, including balances your own reminders have not moved.</span></li>
+              <li><span>Sectors</span><span>Financial services, construction and installation, logistics and freight, staffing, business and IT services, wholesale distribution.</span></li>
+              <li><span>Debtors</span><span>Companies only. We do not collect consumer debt.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h2>How we work</h2>
+            <p class="intro">Technology does the groundwork. People make the calls that matter.</p>
+            <ul class="checks">
+              <li><svg><use href="#tick"/></svg><span><b>We check before we contact.</b> No message goes out unless the balance matches your ledger and there is no open dispute.</span></li>
+              <li><svg><use href="#tick"/></svg><span><b>A person approves every message</b> sent to your customers. We tell you where we use AI.</span></li>
+              <li><svg><use href="#tick"/></svg><span><b>Disputes go to a person, not a script.</b> So do settlements, payment plans and any decision to escalate.</span></li>
+              <li><svg><use href="#tick"/></svg><span><b>Your money never touches our accounts.</b> Debtors pay you directly.</span></li>
+              <li><svg><use href="#tick"/></svg><span><b>In your customer's language</b>, in a tone you have approved.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="how" style="padding-top:0">
+        <h2>How it works</h2>
+        <p class="intro">Three steps, and you can see every one of them.</p>
+        <div class="cards">
+          <div class="card"><p class="num">01</p><h3>Hand over</h3><p>Share your overdue invoices. We agree the tone, the limits and the escalation rules with you.</p></div>
+          <div class="card"><p class="num">02</p><h3>We follow up</h3><p>Structured reminders, calls and negotiation, always in your customer's language.</p></div>
+          <div class="card"><p class="num">03</p><h3>You get paid</h3><p>Debtors pay you directly. You see every step and every outcome.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="contact" style="padding-top:0">
+        <div class="contact">
+          <div>
+            <h2 style="margin-bottom:12px">Talk to us</h2>
+            <p>Tell us about your receivables and we'll come back to you within one working day.</p>
+            <div class="actions" style="margin-top:24px"><a class="pill solid" href="mailto:contact@vestro.eu">contact@vestro.eu</a></div>
+          </div>
+          <div class="debtor" id="debtors">
+            <p><b>Received a payment notice from Vestro?</b> We act on behalf of the company named in it. Pay that company directly, using the details in the notice.</p>
+            <p>Already paid, or think the amount is wrong? Write to <a href="mailto:cases@vestrorecovery.com">cases@vestrorecovery.com</a> and quote your reference. We pause the case while we check.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#" aria-label="Vestro">
+        <svg viewBox="0 0 100 76"><use href="#vmark"/></svg>
+        <span class="word">VESTRO</span>
+      </a>
+      <span class="legal">© 2026 Vestro SRL · Avenue Louise 231, 1050 Brussels, Belgium<br>Enterprise number 1046.151.433 · RPM Brussels, French-speaking division · Business-to-business services only</span>
+    </div>
+  </footer>
+</body>
+</html>
